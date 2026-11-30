@@ -94,25 +94,31 @@ export const pt: Translations = {
           "Produto que fundei e desenvolvo sozinho: uma plataforma self-hosted de fiabilidade de infraestrutura que transforma sinais de servidores e aplicações num único incidente com evidência, identifica a equipa responsável e alerta apenas essa equipa, acompanhando depois a confirmação, a escalada e a recuperação. Um agente em .NET 10 corre em servidores Linux e Windows (cerca de 58 MB de RAM e 1% de CPU), autentica-se com chaves ECDSA P-256 e certificate pinning, e guarda os dados num outbox SQLite limitado, para que uma falha do servidor seja reposta sem lacunas nem duplicados. O servidor ingere métricas em tabelas PostgreSQL particionadas por dia, prevê o esgotamento de disco e mantém um registo de auditoria só de escrita, com login protegido por TOTP obrigatório. Desenhado com 8 registos de decisões de arquitetura e um modelo de ameaças, com releases assinadas, testes de integração em PostgreSQL real e um site comercial bilingue. Em piloto em infraestrutura real.",
         // Shorter version used in the generated CV.
         cvDescription:
-          "Plataforma self-hosted de fiabilidade de infraestrutura que fundei e desenvolvo: transforma sinais de servidores e aplicações num único incidente com evidência, encaminha-o para a equipa responsável e acompanha a escalada e a recuperação. Um agente em .NET 10 para Linux e Windows (cerca de 58 MB de RAM e 1% de CPU) guarda os dados num outbox SQLite, para que as falhas sejam repostas sem lacunas; backend em PostgreSQL, releases assinadas e registo de auditoria com TOTP. Em piloto em infraestrutura real.",
+          "Plataforma self-hosted de fiabilidade de infraestrutura que fundei e desenvolvo: transforma sinais de servidores e aplicações num único incidente com evidência, encaminha-o para a equipa responsável e acompanha a escalada. Um agente em .NET 10 (cerca de 58 MB de RAM, 1% de CPU) guarda os dados num outbox SQLite, para que as falhas sejam repostas sem lacunas. Em piloto em infraestrutura real.",
         liveMask: "Encaminhamento de Incidentes e Observabilidade",
       },
       entitle: {
         title: "Entitle.",
         description:
           "Um motor de controlo de acesso em tempo real para produtos SaaS. Construído para centralizar a lógica de subscrições, gestão de funcionalidades, regras de rollout e decisões de acesso através de uma arquitetura escalável orientada a eventos. Inclui gestão determinística de estado de subscrições, feature flags, logs de auditoria e uma API de controlo de acesso pensada para programadores.",
+        cvDescription:
+          "Motor de controlo de acesso em tempo real para SaaS: subscrições, feature flags, regras de rollout e logs de auditoria numa única API orientada a eventos.",
         liveMask: "Motor de Controlo de Acesso",
       },
       ulock: {
         title: "Ulock Proxy Service",
         description:
           "Serviço de proxy de alto desempenho desenvolvido em C# para garantir o encaminhamento de pedidos de forma segura e fiável. Focado em comunicação de baixa latência e resiliência em ambientes distribuídos.",
+        cvDescription:
+          "Proxy em C# de baixa latência para encaminhamento seguro e fiável de pedidos em ambientes distribuídos.",
         liveMask: "Serviço de Proxy em C#",
       },
       imoni: {
         title: "Imoni",
         description:
           "Aplicação de finanças pessoais full-stack construída como Progressive Web App (PWA). Apresenta uma arquitetura offline-first com sincronização de dados fiável, garantindo funcionamento completo mesmo sem ligação à internet.",
+        cvDescription:
+          "PWA de finanças pessoais offline-first com sincronização fiável; funciona sem ligação à internet.",
         liveMask: "PWA de Finanças Offline-first",
       },
     },
@@ -210,7 +216,7 @@ export const pt: Translations = {
           "Parceria freelance com outro desenvolvedor. Construí e entreguei o site institucional da Somobes (Sociedade Moçambicana de Bens e Serviços), um grupo de logística moçambicano, a partir dos assets e requisitos do cliente, com transferência do projeto e da titularidade dos repositórios (2024).",
       },
       spacium: {
-        role: "Desenvolvedor Frontend → Líder de Equipa",
+        role: "Desenvolvedor Frontend / Líder de Equipa",
         seniority: "Equipa Fundadora",
         company: "SPACIUM",
         description:

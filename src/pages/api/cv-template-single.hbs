@@ -13,6 +13,8 @@
     The richer two-column layout lives in `cv-template.hbs`.
   -->
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&display=swap');
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -20,10 +22,10 @@
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, Arimo, Helvetica, sans-serif;
       color: #111827;
-      line-height: 1.4;
-      font-size: 11px;
+      line-height: 1.26;
+      font-size: 10.5px;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -31,28 +33,34 @@
     .page {
       max-width: 210mm;
       margin: 0 auto;
-      padding: 22px 32px;
+      padding: 14px 26px;
       background: #ffffff;
     }
 
     h1 {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       letter-spacing: 0.3px;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .role-title {
       font-size: 13px;
       font-weight: 600;
       color: #1F2937;
-      margin-bottom: 6px;
+      margin-bottom: 3px;
     }
 
     .contact-line {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #374151;
-      margin-bottom: 12px;
+      margin-bottom: 4px;
+    }
+
+    .contact-line span,
+    .contact-line a,
+    .contact-line strong {
+      font-size: inherit;
     }
 
     .contact-line a {
@@ -62,7 +70,7 @@
 
     .contact-sep {
       color: #9CA3AF;
-      padding: 0 5px;
+      padding: 0 3px;
     }
 
     /* Keep each "Label: value" pair on one line; wrap between pairs. */
@@ -77,16 +85,18 @@
       letter-spacing: 0.5px;
       color: #111827;
       border-bottom: 1px solid #9CA3AF;
-      padding-bottom: 2px;
-      margin-top: 14px;
-      margin-bottom: 6px;
+      padding-bottom: 1px;
+      margin-top: 7px;
+      margin-bottom: 3px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
     p,
     li,
     span,
     div {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #1F2937;
     }
 
@@ -95,8 +105,8 @@
     }
 
     .item {
-      margin-bottom: 9px;
-      page-break-inside: avoid;
+      margin-bottom: 5px;
+      break-inside: avoid;
     }
 
     .item-header {
@@ -106,37 +116,37 @@
     }
 
     .item-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #111827;
     }
 
     .item-meta {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: #374151;
     }
 
     .item-date {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #6B7280;
       font-weight: 600;
       white-space: nowrap;
     }
 
     .item-desc {
-      margin-top: 2px;
+      margin-top: 1px;
       text-align: left;
     }
 
     .item-tech {
-      margin-top: 2px;
-      font-size: 10.5px;
+      margin-top: 1px;
+      font-size: 10px;
       color: #374151;
     }
 
     .kv {
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .kv strong {
@@ -147,8 +157,13 @@
     .inline-link {
       color: #1F2937;
       text-decoration: underline;
-      font-size: 10.5px;
-      margin-left: 4px;
+      font-size: 10px;
+      margin-left: 6px;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
     }
   </style>
 </head>
@@ -226,17 +241,17 @@
     <!-- Certifications -->
     <section>
       <h2>{{labels.certifications}}</h2>
-      {{#each certifications}}
-      <div class="kv"><strong>{{degree}}</strong> — {{institution}}</div>
-      {{/each}}
+      <div class="kv">
+        {{#each certifications}}<strong>{{degree}}</strong> — {{institution}}{{#unless @last}}<span class="contact-sep">|</span>{{/unless}}{{/each}}
+      </div>
     </section>
 
     <!-- Languages -->
     <section>
       <h2>{{labels.languages}}</h2>
-      {{#each languages}}
-      <div class="kv"><strong>{{language}}:</strong> {{level}}</div>
-      {{/each}}
+      <div class="kv">
+        {{#each languages}}<strong>{{language}}:</strong> {{level}}{{#unless @last}}<span class="contact-sep">|</span>{{/unless}}{{/each}}
+      </div>
     </section>
 
     {{#if interests}}

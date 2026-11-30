@@ -101,14 +101,16 @@ const PageInner = () => {
     const orderedProjects = [...projects].sort(
       (a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id),
     );
-    const projectsForCv = orderedProjects.map((p) => ({
+    // The résumé must fit on one A4 page: keep the top 3 projects for the
+    // chosen focus and a short tech list for each.
+    const projectsForCv = orderedProjects.slice(0, 3).map((p) => ({
       title: t.projects.items[p.id].title,
       description:
         "cvDescription" in t.projects.items[p.id]
           ? (t.projects.items[p.id] as { cvDescription: string }).cvDescription
           : t.projects.items[p.id].description,
       liveLink: p.liveLink,
-      techs: p.techs,
+      techs: p.techs.slice(0, 6),
     }));
 
     try {

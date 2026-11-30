@@ -93,25 +93,31 @@ export const en = {
           "A product I founded and build on my own: a self-hosted infrastructure reliability platform that turns raw server and application signals into one evidence-backed incident, works out which team owns it and alerts only that team, then tracks acknowledgement, escalation and recovery. A .NET 10 agent runs on Linux and Windows servers (about 58 MB of RAM and 1% CPU), authenticates with ECDSA P-256 keys and certificate pinning, and buffers data in a bounded SQLite outbox, so a server outage replays with no gaps or duplicates. The server ingests metrics into daily-partitioned PostgreSQL tables, forecasts disk exhaustion, and keeps an append-only audit log behind mandatory TOTP login. Designed through 8 architecture decision records and a threat model, with signed releases, integration tests on real PostgreSQL, and a bilingual sales site. Piloted on real infrastructure.",
         // Shorter version used in the generated CV.
         cvDescription:
-          "Self-hosted infrastructure reliability platform that I founded and build: it turns server and application signals into one evidence-backed incident, routes it to the owning team, and tracks escalation and recovery. A .NET 10 agent for Linux and Windows (about 58 MB of RAM and 1% CPU) buffers data in a SQLite outbox so outages replay without gaps; PostgreSQL backend, signed releases, TOTP-protected audit log. Piloted on real infrastructure.",
+          "Self-hosted infrastructure reliability platform I founded and build: turns server and application signals into one evidence-backed incident, routes it to the owning team and tracks escalation. A .NET 10 agent (about 58 MB RAM, 1% CPU) buffers data in a SQLite outbox so outages replay without gaps. Piloted on real infrastructure.",
         liveMask: "Incident Routing & Observability",
       },
       entitle: {
         title: "Entitle.",
         description:
           "A real-time access-control engine for SaaS products. Built to centralize subscription logic, feature entitlements, rollout rules, and access decisions through a scalable event-driven architecture. Features deterministic subscription state management, feature flags, audit logs, and a developer-focused access control API.",
+        cvDescription:
+          "Real-time access-control engine for SaaS: subscriptions, feature flags, rollout rules and audit logs behind one event-driven API.",
         liveMask: "Access-Control Engine",
       },
       ulock: {
         title: "Ulock Proxy Service",
         description:
           "High-performance proxy service engineered in C# to ensure secure and reliable request routing. Focused on low-latency communication and resilience in distributed environments.",
+        cvDescription:
+          "Low-latency C# proxy for secure, reliable request routing in distributed environments.",
         liveMask: "C# Proxy Service",
       },
       imoni: {
         title: "Imoni",
         description:
           "A full-stack personal finance application built as a Progressive Web App (PWA). Features an offline-first architecture with reliable data synchronization, so it works fully even without an internet connection.",
+        cvDescription:
+          "Offline-first personal finance PWA with reliable data sync; works fully without a connection.",
         liveMask: "Offline-first Finance PWA",
       },
     },
@@ -213,7 +219,7 @@ export const en = {
           "Freelance partnership with another developer. Built and delivered the corporate website of Somobes (Sociedade Moçambicana de Bens e Serviços), a logistics group in Mozambique, from the client's assets and requirements, handing over the project and repository ownership to the client (2024).",
       },
       spacium: {
-        role: "Frontend Developer → Team Lead",
+        role: "Frontend Developer / Team Lead",
         seniority: "Founding Team",
         company: "SPACIUM",
         description:
