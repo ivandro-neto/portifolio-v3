@@ -17,6 +17,7 @@ type PageLike = {
       waitUntil?: "load" | "domcontentloaded" | "networkidle0" | "networkidle2";
     },
   ) => Promise<void>;
+  evaluate: <T>(fn: () => T | Promise<T>) => Promise<T>;
   pdf: (options?: {
     format?: "A4";
     printBackground?: boolean;
@@ -174,7 +175,9 @@ export default async function handler(
       layout,
     );
 
-    await page.setContent(content, { waitUntil: "load" });
+    await page.setContent(content, { waitUntil: "networkidle0" });
+    // Make sure web fonts are in place before measuring the page.
+    await page.evaluate(() => document.fonts.ready.then(() => true));
 
     const pdfBuffer = await page.pdf({
       format: "A4",
