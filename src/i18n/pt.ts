@@ -87,6 +87,7 @@ export const pt: Translations = {
   projects: {
     heading: "Projetos",
     viewArchive: "Ver todos os projetos arquivados",
+    studioLink: "InkDusk, o meu estúdio de jogos",
     items: {
       orus: {
         title: "ORUS",
@@ -127,6 +128,340 @@ export const pt: Translations = {
   // ---------- WRITING ----------
   writing: {
     heading: "Escrita & Redes",
+  },
+
+  // ---------- STUDIO PAGE (/inkdusk) ----------
+  studio: {
+    nav: {
+      label: "Estúdio",
+      games: "Jogos",
+      studio: "Estúdio",
+      press: "Imprensa",
+      menu: "Menu",
+      close: "Fechar",
+      skip: "Saltar para o conteúdo",
+      pause: "Parar os slides",
+      play: "Passar os slides",
+    },
+    featuredLabel: "Jogos em destaque",
+    logoAlt: "InkDusk",
+    line: "Estúdio de jogos independente.",
+    about:
+      "O InkDusk é o estúdio de jogos independente de Ivandro Neto.",
+    aboutDetail:
+      "O estúdio reúne desenvolvimento de jogos, design visual, escrita e mundos originais. O seu trabalho vai da ação noir de The Crows of San Corvo à experiência arcade direta de Color Rain.",
+    principles: {
+      independent: {
+        title: "Independente",
+        text: "Criado e desenvolvido fora de uma editora tradicional.",
+      },
+      games: {
+        title: "2 jogos",
+        text: "Um projeto em desenvolvimento e um título lançado.",
+      },
+      languages: {
+        title: "Bilíngue",
+        text: "Inglês e português fazem parte da experiência do estúdio.",
+      },
+    },
+    gamesTitle: "Jogos",
+    gameLink: "Ver o jogo",
+    games: {
+      sanCorvo: {
+        tags: ["Windows", "em desenvolvimento"],
+        summary:
+          "Um run-and-gun noir em 2D. Uma noite de 1964, um parceiro morto e uma cidade que pertence a uma só família.",
+        status: "Em desenvolvimento para Windows. Demo em breve.",
+        heroAlt:
+          "Um corvo pousado num poste de amarração, à chuva, e um chapéu a boiar na água escura.",
+        pitch1:
+          "San Corvo, 1964. Às onze da noite, o parceiro do detective Frank Moretti aparece a boiar no Cais 9 com um anel de corvo no bolso. O Frank não espera pelo relatório da manhã.",
+        pitch2:
+          "The Crows of San Corvo é um run-and-gun noir em 2D que se passa nessa única noite, desde as docas até à villa da família que manda na cidade.",
+        featureAlt:
+          "Frank Moretti, de gabardina molhada, com um rádio da polícia numa mão e um revólver na outra.",
+        demoSoon: "Demo em breve",
+        demoNote: "Cobre o primeiro acto, As Docas.",
+        demoButton: "Jogar a demo",
+        storeButton: "Ver a página da loja",
+        trailerTitle: "Trailer",
+        trailerButton: "Ver o trailer",
+        screenshotsTitle: "Imagens do jogo",
+        facts: {
+          genre: { label: "Género", value: "Acção 2D, noir" },
+          platform: { label: "Plataforma", value: "Windows" },
+          controls: { label: "Controlos", value: "Comando, ou teclado e rato" },
+          languages: { label: "Idiomas", value: "Inglês e português" },
+          status: { label: "Estado", value: "Em desenvolvimento" },
+        },
+        askTitle: ["O Eddie fazia as perguntas.", "O Frank disparava."],
+        askText:
+          "Agora só resta o Frank. Alguns dos homens que ele encontra esta noite sabem alguma coisa, e os mortos não falam. Mantém um deles vivo tempo suficiente e talvez te diga para onde ir.",
+        artNote: "Arte das cutscenes do jogo.",
+        panels: {
+          mercer: {
+            caption: "Mercer Street. O Velvet Room está aberto.",
+            alt: "Frank Moretti caminha à chuva em direcção ao néon vermelho do Velvet Room, com dois corvos a olhar de cima de um candeeiro.",
+          },
+          sal: {
+            caption: "O Big Sal manda nas docas.",
+            alt: "Big Sal, um homem enorme de suspensórios, estala os dedos num ringue de boxe.",
+          },
+          velvet: {
+            caption: "No Velvet Room, a banda não pára de tocar.",
+            alt: "O Frank afasta uma cortina e olha para um clube cheio de fumo onde canta uma mulher de vermelho.",
+          },
+          nico: {
+            caption: "O Nico quer o respeito do pai.",
+            alt: "Nico Castellano, de smoking branco, encostado a um piano, aponta um revólver.",
+          },
+          precinct: {
+            caption: "Nem a esquadra é segura.",
+            alt: "O Frank à chuva em frente à esquadra, de arma na mão.",
+          },
+        },
+        cast: {
+          title: "Quem é quem",
+          frank: {
+            name: "Frank Moretti",
+            text:
+              "Detective da Esquadra 9. Foi sempre ele quem disparou. Esta noite tem de aprender a perguntar.",
+          },
+          lena: {
+            name: "Lena Vale",
+            text:
+              "Canta no Velvet Room. Ninguém fala com ela enquanto canta, nem o Frank.",
+          },
+          mickey: {
+            name: "Mickey",
+            text:
+              "Barman do Velvet Room. Trabalha com algodão nos ouvidos e tem as suas razões.",
+          },
+          gus: {
+            name: "Old Gus",
+            text: "Vigia da noite nas docas. Ele, o lampião e a chuva.",
+          },
+        },
+        bosses: {
+          title: "Os que não falam a bem",
+          text:
+            "Sete actos, sete bosses. Nenhum cai da mesma maneira que o anterior.",
+          sal: {
+            name: "Big Sal",
+            place: "As Docas",
+            text:
+              "Antigo campeão de boxe. Vem sempre para cima de ti e só abre a guarda quando falha um golpe pesado.",
+          },
+          nico: {
+            name: "Nico Castellano",
+            place: "O Velvet Room",
+            text:
+              "O filho do Don. Manda os homens à frente e dispara quando estás ocupado com eles.",
+          },
+          brody: {
+            name: "Sargento Brody",
+            place: "A Esquadra",
+            text:
+              "Ouve uma ordem nos altifalantes da esquadra. Cala o altifalante certo e ele volta a si durante uns segundos.",
+          },
+          conductor: {
+            name: "O Revisor",
+            place: "A Linha Nocturna",
+            text:
+              "Luta em cima de um comboio em andamento. São cinco cartuchos e depois recarrega. Conta-os.",
+          },
+          nurse: {
+            name: "A Enfermeira-Chefe",
+            place: "Sanatório Mercy",
+            text:
+              "De luzes apagadas, não te vê. Mas ouve todos os teus passos.",
+          },
+          organist: {
+            name: "O Organista",
+            place: "St. Corvus",
+            text:
+              "Ataca ao ritmo do hino. O silêncio entre versos é tudo o que tens.",
+          },
+          don: {
+            name: "Don Vittorio",
+            place: "A Colina",
+            text: "O chefe da família. Aquela bengala não é para andar.",
+          },
+        },
+        play: {
+          title: "Como se joga",
+          guns: {
+            title: "Três armas e cartuchos que nunca chegam",
+            text:
+              "O revólver do Frank nunca se esgota. A caçadeira e a tommy gun têm de ser encontradas, e as munições também.",
+            colt: "Revólver Colt .38",
+            shotgun: "Caçadeira",
+            tommy: "Tommy gun",
+          },
+          casebook: {
+            title: "Um caderno que se vai enchendo",
+            text:
+              "Fotografias, cartas, jornais e nomes escritos a giz. Tudo o que o Frank encontra vai para o caderno do caso, e é lá que estão as respostas.",
+            alt:
+              "O caderno do Frank aberto, com uma lista de pistas e a fotografia de armas escondidas num caixote de sardinhas.",
+            heraldAlt:
+              "Primeira página do San Corvo Herald: tiroteio no Cais 9. Tempo: chuva.",
+          },
+          locks: {
+            title: "Fechaduras que te obrigam a ler",
+            text:
+              "Cadeados, cofres, alavancas e cartas rasgadas. O código está sempre algures no acto, em alguma coisa que já apanhaste ou por onde já passaste.",
+            alt:
+              "Cadeado de latão com três rodas de números e a inscrição Pier 9 Gate.",
+          },
+          close: {
+            title: "Quando chegam perto demais",
+            text:
+              "Nos piores momentos, o jogo passa a cena de acção e dá-te um botão e muito pouco tempo.",
+          },
+          level: {
+            title: "Três dificuldades",
+            text:
+              "Novato, Detective e Calejado. Podes mudar de ideias a meio da noite.",
+          },
+        },
+        places: {
+          title: "Pela cidade",
+          note: "Arte dos cenários do jogo.",
+          belfry: "O campanário de St. Corvus",
+          cells: "As celas da Esquadra 9",
+          train: "A Linha Nocturna, locomotiva número 4",
+          belfryAlt:
+            "Interior de uma torre de pedra: dois sinos de bronze, tubos de órgão, velas e corvos nos parapeitos.",
+          cellsAlt:
+            "Três celas enferrujadas com correntes nas portas. Um preso estica o braço por entre as grades.",
+          trainAlt:
+            "Locomotiva a vapor preta com cabina vermelha e um maquinista de máscara de corvo à janela.",
+        },
+        music: {
+          title: "Ouve a cidade",
+          text:
+            "Três músicas do jogo, montadas com gravações de instrumentos reais. Nenhum sítio soa como o anterior.",
+          bandNote: "The Night Owls, a banda da casa no Velvet Room.",
+          bandAlt:
+            "Saxofone, trompete, contrabaixo e bateria. No bombo lê-se The Night Owls.",
+          play: "Tocar",
+          pause: "Pausa",
+          docks: {
+            name: "As Docas",
+            text: "Harmónica, contrabaixo e uma sirene de nevoeiro.",
+          },
+          nightline: {
+            name: "A Linha Nocturna, tiroteio",
+            text: "Metal de comboio em compasso de sete por oito.",
+          },
+          sanatorium: {
+            name: "Sanatório Mercy",
+            text: "Uma canção de embalar ao piano que vai perdendo notas.",
+          },
+        },
+        media: {
+          title: "Imagens do jogo",
+          inGame: "imagem do jogo a correr",
+          open: "Abrir imagem",
+          previous: "Imagem anterior",
+          next: "Imagem seguinte",
+          close: "Fechar",
+        },
+        lineupHint: "Escolhe um para saberes como luta.",
+        gallery: "Ver imagens",
+        nightTitle: "Uma noite, sete actos",
+        acts: {
+          docks: { name: "As Docas", text: "Chuva, caixotes e os homens que largaram o corpo. Gruas por cima e um ringue de boxe ao fundo." },
+          velvet: { name: "O Velvet Room", text: "O clube da família. A Lena canta, o Nico ouve e a pista está cheia." },
+          precinct: { name: "A Esquadra", text: "A esquadra do Frank, com as pessoas erradas lá dentro. Passa-se pelo arquivo e desce-se às celas." },
+          nightline: { name: "A Linha Nocturna", text: "Um comboio elevado que não pára. Luta-se dentro das carruagens e em cima delas." },
+          sanatorium: { name: "Sanatório Mercy", text: "As luzes estão apagadas e os doentes trauteiam. Só tens a lanterna presa à arma." },
+          stcorvus: { name: "St. Corvus", text: "Uma igreja com um órgão que não se cala. Desce-se às catacumbas e sobe-se aos sinos." },
+          hill: { name: "A Colina", text: "A villa do Don, pouco antes do amanhecer. Jardins, cozinha, salão e terraço." },
+        },
+      },
+      colorRain: {
+        tags: ["Arcade", "2022"],
+        summary:
+          "Um jogo arcade para todas as idades. És um quadrado branco e a chuva quer dar-te cor.",
+        status: "Lançado em 2022.",
+        statusDownload: "Lançado em 2022. Descarrega no itch.io.",
+        headline: "Não deixes a chuva tocar-te",
+        text:
+          "Cai chuva de todas as cores. Desvia-te o máximo de tempo que conseguires e desafia os amigos e a família a passar o teu recorde.",
+        downloadButton: "Descarregar no itch.io",
+        viewButton: "Ver no itch.io",
+        note: "Feito em 2022, antes de o estúdio ter nome.",
+        cryAlt: "O quadrado branco do jogo a chorar debaixo de chuva colorida.",
+        tryIt:
+          "Experimenta aqui: mexe o rato ou desliza o dedo. Não te deixes tocar.",
+        dry: "Sem cor há",
+        best: "Melhor",
+        seconds: "s",
+        how: {
+          title: "Como se joga",
+          start: {
+            title: "Começa",
+            text: "Carrega no espaço ou clica no ecrã.",
+          },
+          dodge: {
+            title: "Desvia-te",
+            text:
+              "Foge de todas as gotas. Quanto mais tempo aguentares, maior é a pontuação.",
+          },
+          beat: {
+            title: "Bate o recorde",
+            text:
+              "O teu recorde fica à espera no ecrã inicial. E quem jogar a seguir também.",
+          },
+        },
+        bestAlt:
+          "O quadrado branco com uma coroa, debaixo de chuva colorida. Diz: Show to them who is the best!",
+        shotsLabel: "Imagens do jogo",
+        shots: {
+          main: "O ecrã inicial",
+          gameplay: "O quadrado e as primeiras gotas",
+          gameover: "A pontuação no fim",
+        },
+      },
+    },
+    rules: {
+      title: "Regras da casa",
+      reason: {
+        title: "Tudo tem razão para lá estar",
+        text:
+          "Uma porta, um candeeiro ou um caixote têm de pertencer ao sítio. Se só lá estão para encher, saem.",
+      },
+      motion: {
+        title: "O que se mexe na vida mexe-se no jogo",
+        text: "Chuva, fumo, fogo e tecido nunca são um desenho parado.",
+      },
+      bosses: {
+        title: "Cada luta tem a sua ideia",
+        text:
+          "Se dois bosses se vencem da mesma maneira, um deles não está acabado.",
+      },
+      pace: {
+        title: "Sem tempos mortos",
+        text:
+          "Quem se sentou para jogar quer jogar. O que só faz esperar é para cortar.",
+      },
+    },
+    kit: {
+      title: "Kit de imprensa",
+      text: "Logótipos, arte dos dois jogos e uma ficha em português e inglês.",
+      button: "Descarregar o kit de imprensa",
+      size: "ZIP, {size}",
+    },
+    pressTitle: "Imprensa e contacto",
+    pressText:
+      "Para imprensa, vídeos ou qualquer outra coisa sobre o estúdio, manda um email.",
+    joinText: "Queres testar a demo ou colaborar? Escreve-nos.",
+    otherGame: "Outro jogo do estúdio",
+    contact: "Contacto",
+    byline: "© 2026 Ivandro Neto.",
+    portfolioLink: "Portefólio de engenharia de software",
   },
 
   // ---------- FOOTER ----------

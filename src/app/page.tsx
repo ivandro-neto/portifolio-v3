@@ -532,6 +532,20 @@ const PageInner = () => {
           >
             {t.projects.viewArchive}
           </a>
+          <a
+            href={locale === "pt" ? "/inkdusk?lang=pt" : "/inkdusk"}
+            aria-label={t.projects.studioLink}
+            className="w-fit py-3 opacity-90 transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#eed8a6]"
+          >
+            <Image
+              src="/inkdusk/logo.webp"
+              alt=""
+              width={1600}
+              height={339}
+              sizes="170px"
+              className="h-auto w-[170px]"
+            />
+          </a>
         </section>
 
         {/* Writing */}
