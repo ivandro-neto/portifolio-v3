@@ -1,0 +1,851 @@
+/* InkDusk studio pages. Plain dark ground and one text face, so the art of each
+   game does the talking. Each game brings its own title lettering. */
+.page {
+  --ground: #0c0c0f;
+  --raised: #16161b;
+  --line: rgb(236 229 214 / 0.16);
+  --bone: #ece5d6;
+  --quiet: #aca79d;
+  --red: #c9303a;
+  --side: clamp(1.25rem, 5vw, 5rem);
+  /* Side margin that keeps full-width sections in line with a 100rem page. */
+  --edge: max(var(--side), calc(50vw - 50rem + var(--side)));
+  --bar: 4.5rem;
+  --gap: clamp(5rem, 10vw, 9rem);
+  position: relative;
+  color: var(--bone);
+  background: var(--ground);
+  font-family: var(--font-text), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+.page a {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.page h2,
+.page h3 {
+  text-wrap: balance;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 4px;
+}
+
+.page [id] {
+  scroll-margin-top: var(--bar);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.skip {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--ground);
+  transform: translateY(-110%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* ---------- Bar ---------- */
+.bar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding: 0 var(--edge);
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms, border-color 200ms;
+}
+
+.barSolid {
+  background: var(--ground);
+  border-color: var(--line);
+}
+
+.brand img {
+  width: 8.25rem;
+  height: auto;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  font-weight: 600;
+}
+
+.page .menu a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+.lang {
+  display: flex;
+  padding-left: clamp(1rem, 2vw, 2rem);
+  border-left: 1px solid var(--line);
+}
+
+.lang button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--quiet);
+}
+
+.lang button[aria-pressed="true"] {
+  color: var(--bone);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+.menuButton {
+  display: none;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+/* ---------- Shared pieces ---------- */
+.section {
+  max-width: 100rem;
+  margin: 0 auto;
+  padding: var(--gap) var(--side);
+}
+
+.heading {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.page .button {
+  display: inline-block;
+  padding: 0.9rem 1.75rem;
+  color: var(--ground);
+  background: var(--bone);
+  font-weight: 700;
+  transition: background-color 150ms;
+}
+
+.page .button:hover {
+  color: var(--ground);
+  background: #fff;
+}
+
+.page .buttonLine {
+  display: inline-block;
+  padding: calc(0.9rem - 1px) 1.75rem;
+  border: 1px solid var(--bone);
+  font-weight: 700;
+}
+
+.page .buttonLine:hover {
+  color: var(--ground);
+  background: var(--bone);
+}
+
+.rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gameTitle {
+  display: block;
+}
+
+.gameTitle > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.sanCorvo {
+  font-family: var(--font-title), serif;
+  font-size: clamp(3rem, 6.6vw, 7rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+}
+
+.colorRain {
+  font-family: var(--font-round), sans-serif;
+  font-size: clamp(4rem, 9vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.colorRain > span {
+  display: inline-block;
+}
+
+.colorRain > span:last-child {
+  color: #ff0000;
+}
+
+/* ---------- Featured game ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100svh;
+  min-height: 40rem;
+  max-height: 66rem;
+  overflow: hidden;
+}
+
+/* The art sits on the right and fades into the ground, so the text never
+   covers the person in it. */
+.heroArt {
+  position: absolute;
+  inset: 0 0 0 22%;
+  opacity: 0;
+  transition: opacity 500ms;
+}
+
+.heroOn {
+  opacity: 1;
+}
+
+.heroArt img {
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+
+/* ---------- Slides ---------- */
+.slide {
+  visibility: hidden;
+  opacity: 1;
+  overflow: hidden;
+  transition: none;
+}
+
+.slide.heroOn {
+  visibility: visible;
+}
+
+.slideIn {
+  z-index: 1;
+  animation: slideIn 1.1s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+
+.slideOut {
+  animation: slideOut 1.1s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+}
+
+@keyframes slideOut {
+  from { visibility: visible; }
+  to { transform: translateX(-45%); opacity: 0; visibility: hidden; }
+}
+
+/* A slow step towards the scene for as long as it is on show. */
+.push {
+  position: absolute;
+  inset: 0;
+  transform-origin: 40% 45%;
+}
+
+.heroOn .push,
+.slideOut .push {
+  animation: push 14s linear both;
+}
+
+@keyframes push {
+  to { transform: scale(1.09); }
+}
+
+/* The same picture with the sign switched off, laid over the lit one. */
+.neonOff {
+  opacity: 0;
+  animation: neon 6.5s linear infinite;
+}
+
+@keyframes neon {
+  0%, 38%, 40.5%, 74%, 81%, 100% { opacity: 0; }
+  39%, 40% { opacity: 0.8; }
+  75%, 79.5% { opacity: 1; }
+}
+
+.downpour {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.downpour > span {
+  position: absolute;
+  top: 0;
+  width: clamp(12px, 1.7vw, 30px);
+  border-radius: 3px;
+  animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-105%); }
+  to { transform: translateY(100svh); }
+}
+
+.page .downpour img {
+  object-position: 50% 100%;
+}
+
+.sob {
+  transform-origin: 54% 100%;
+  animation: sob 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes sob {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.955); }
+}
+
+.tears {
+  animation: tears 0.9s ease-out infinite;
+}
+
+@keyframes tears {
+  from { transform: translateY(9%); opacity: 0; }
+  35% { opacity: 1; }
+  70% { opacity: 1; }
+  to { transform: translateY(-3%); opacity: 0; }
+}
+
+.heroArt::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(to right, var(--ground), transparent 38%),
+    linear-gradient(to top, var(--ground) 6%, rgb(12 12 15 / 0.7) 16%, transparent 40%),
+    linear-gradient(to bottom, rgb(12 12 15 / 0.75), transparent 20%);
+}
+
+.heroText {
+  position: relative;
+  max-width: calc(46rem + var(--edge));
+  padding: 0 var(--side) 0 var(--edge);
+}
+
+/* Above the art that slides in. */
+.heroText,
+.picker {
+  z-index: 2;
+}
+
+/* Title, line by line, then the text and the button. */
+.heroText .gameTitle > span,
+.heroText p,
+.heroText .button {
+  animation: arrive 800ms cubic-bezier(0.22, 0.8, 0.25, 1) 150ms both;
+}
+
+.heroText .gameTitle > span + span {
+  animation-delay: 240ms;
+}
+
+.heroText p {
+  animation-delay: 360ms;
+}
+
+.heroText .button {
+  animation-delay: 460ms;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateX(3.5rem); }
+}
+
+.heroText p {
+  max-width: 29rem;
+  margin: 1.5rem 0 2rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.picker {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 1.5rem;
+  margin: clamp(2.5rem, 7vh, 5rem) var(--edge) 2rem;
+}
+
+.picker button {
+  position: relative;
+  display: grid;
+  padding: 1rem 0 0.5rem;
+  border-top: 2px solid var(--line);
+  color: var(--quiet);
+  text-align: left;
+  line-height: 1.4;
+}
+
+.picker button:hover {
+  color: var(--bone);
+}
+
+.picker button[aria-pressed="true"] {
+  color: var(--bone);
+}
+
+.fill {
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--bone);
+  transform-origin: left;
+  animation: fill 8s linear both;
+}
+
+@keyframes fill {
+  from { transform: scaleX(0); }
+}
+
+.picker .pause {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.75rem);
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  color: var(--bone);
+  background: var(--ground);
+}
+
+.pause svg {
+  width: 1.1rem;
+  fill: currentColor;
+}
+
+.picker span {
+  font-size: 0.9375rem;
+}
+
+/* On the studio page the featured game is wet ink that pours down over the
+   light section below it. The mask is solid down to the drips. The ink slides
+   down while the scene inside slides up by the same amount, so only the wet
+   edge seems to move. */
+.pour {
+  --drip: 13.75rem;
+  --scene: clamp(36rem, calc(100svh - 6.25rem), 62rem);
+  position: relative;
+  height: calc(var(--scene) + var(--drip) - 2.5rem);
+  overflow: hidden;
+  background: var(--bone);
+}
+
+.ink {
+  position: absolute;
+  inset: 0;
+  -webkit-mask:
+    linear-gradient(#000, #000) top / 100% calc(100% - var(--drip) + 1px) no-repeat,
+    url("/inkdusk/ink-drips.webp") bottom center / auto var(--drip) repeat-x;
+  mask:
+    linear-gradient(#000, #000) top / 100% calc(100% - var(--drip) + 1px) no-repeat,
+    url("/inkdusk/ink-drips.webp") bottom center / auto var(--drip) repeat-x;
+  animation: pour 1.9s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.night {
+  position: absolute;
+  inset: 0;
+  background: var(--ground);
+  animation: hold 1.9s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.night .hero {
+  height: var(--scene);
+  min-height: 0;
+  max-height: none;
+}
+
+/* Room for the uneven edge of the ink. */
+.night .picker {
+  margin-bottom: 3.25rem;
+}
+
+@keyframes pour {
+  from { transform: translateY(-100%); }
+}
+
+@keyframes hold {
+  from { transform: translateY(100%); }
+}
+
+/* ---------- Games ---------- */
+.games {
+  padding: 2rem var(--edge) var(--gap);
+  color: var(--ground);
+  background: var(--bone);
+}
+
+.page .games a:focus-visible {
+  outline-color: var(--ground);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: 3rem 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.tiles a {
+  display: block;
+}
+
+.tileArt {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.tileArt img {
+  object-fit: cover;
+  transition: transform 500ms ease-out;
+}
+
+.tiles a:hover img {
+  transform: scale(1.03);
+}
+
+.tiles strong {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.tileStatus {
+  display: block;
+  margin-top: 0.25rem;
+  color: #524d45;
+}
+
+/* ---------- Studio ---------- */
+.studio {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(100svh, 60rem);
+  padding: var(--gap) var(--edge);
+}
+
+.studioArt {
+  object-fit: cover;
+  object-position: 50% 100%;
+  -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
+
+.studioText {
+  position: relative;
+  max-width: 58rem;
+  margin-bottom: 14vh;
+}
+
+.statement {
+  text-wrap: balance;
+  margin: 1.5rem 0;
+  font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+}
+
+.statement + p {
+  max-width: 42rem;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.principles dt {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.principles dd {
+  max-width: 24rem;
+  margin-top: 0.75rem;
+  color: var(--quiet);
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 2rem;
+  margin-top: var(--gap);
+}
+
+.rules li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.rules h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.rules p {
+  color: var(--quiet);
+}
+
+/* ---------- Press ---------- */
+.press {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 3rem;
+  padding: clamp(4rem, 7vw, 6.5rem) var(--edge);
+  background: var(--raised);
+}
+
+.press p {
+  max-width: 30rem;
+  margin: 1rem 0 1.5rem;
+  color: var(--quiet);
+}
+
+.press h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.press small {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+.page .mail {
+  font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.25rem;
+}
+
+.page .channels a {
+  display: inline-block;
+  min-width: 1.5rem;
+  padding: 0.25rem 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 4rem var(--edge) 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1fr 1.4fr;
+  gap: 2.5rem;
+}
+
+.footerLogo {
+  width: 12rem;
+  height: auto;
+}
+
+.footer h2 {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.page .footer a {
+  display: block;
+  width: fit-content;
+  padding: 0.3rem 0;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+
+.page .footer a:hover {
+  color: var(--bone);
+}
+
+.legal {
+  margin-top: 4rem;
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+  .menuButton {
+    display: block;
+  }
+
+  .menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    height: calc(100svh - var(--bar));
+    padding: 1.5rem var(--side);
+    background: var(--ground);
+    font-size: 2rem;
+  }
+
+  .menuOpen {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1rem;
+  }
+
+  .lang {
+    margin-top: 1rem;
+    padding: 0;
+    border: 0;
+    font-size: 1.125rem;
+  }
+
+  .lang button {
+    text-align: left;
+  }
+
+  .hero {
+    max-height: 54rem;
+  }
+
+  .pour {
+    --drip: 9.5rem;
+  }
+
+  .heroArt {
+    inset: 0 0 24%;
+  }
+
+  .heroArt img {
+    object-position: 26% 50%;
+  }
+
+  .heroArt::after {
+    background:
+      linear-gradient(to top, var(--ground), transparent 62%),
+      linear-gradient(to bottom, rgb(12 12 15 / 0.75), transparent 20%);
+  }
+
+  .heroText p {
+    margin: 1rem 0 1.5rem;
+    font-size: 1.0625rem;
+  }
+
+  /* The square stays above the text. */
+  .page .downpour img {
+    height: 56% !important;
+  }
+
+  .picker button {
+    align-content: start;
+  }
+
+  .picker {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    gap: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .studioText {
+    margin-bottom: 40vw;
+  }
+
+  .principles,
+  .rules,
+  .press,
+  .footerTop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink,
+  .night,
+  .slide,
+  .push,
+  .fill,
+  .downpour > span,
+  .downpour img,
+  .neonOff,
+  .heroText .gameTitle > span,
+  .heroText p,
+  .heroText .button {
+    animation: none !important;
+  }
+
+  .heroArt,
+  .tileArt img {
+    transition: none;
+  }
+
+  /* The slides only change by hand here. */
+  .picker .pause {
+    display: none;
+  }
+}

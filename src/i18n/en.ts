@@ -86,6 +86,7 @@ export const en = {
   projects: {
     heading: "Projects",
     viewArchive: "View full archive projects",
+    studioLink: "InkDusk, my game studio",
     items: {
       orus: {
         title: "ORUS",
@@ -126,6 +127,344 @@ export const en = {
   // ---------- WRITING ----------
   writing: {
     heading: "Writing & Social",
+  },
+
+  // ---------- STUDIO PAGE (/inkdusk) ----------
+  studio: {
+    nav: {
+      label: "Studio",
+      games: "Games",
+      studio: "Studio",
+      press: "Press",
+      menu: "Menu",
+      close: "Close",
+      skip: "Skip to content",
+      pause: "Pause the slides",
+      play: "Play the slides",
+    },
+    featuredLabel: "Featured games",
+    logoAlt: "InkDusk",
+    line: "Independent game studio.",
+    about:
+      "InkDusk is Ivandro Neto's independent game studio.",
+    aboutDetail:
+      "The studio brings together game development, visual design, writing and original worlds. Its work ranges from the noir action of The Crows of San Corvo to the immediate arcade play of Color Rain.",
+    principles: {
+      independent: {
+        title: "Independent",
+        text: "Created and developed outside a traditional publisher.",
+      },
+      games: {
+        title: "2 games",
+        text: "One project in development and one released title.",
+      },
+      languages: {
+        title: "Bilingual",
+        text: "English and Portuguese are part of the studio experience.",
+      },
+    },
+    gamesTitle: "Games",
+    gameLink: "See the game",
+    games: {
+      sanCorvo: {
+        tags: ["Windows", "in development"],
+        summary:
+          "A 2D run-and-gun noir. One night in 1964, a dead partner and a city that belongs to one family.",
+        status: "In development for Windows. Demo coming soon.",
+        heroAlt:
+          "A crow on a mooring post at a rainy pier, a hat floating in the dark water.",
+        pitch1:
+          "San Corvo, 1964. At eleven at night, detective Frank Moretti's partner is found floating at Pier 9 with a crow ring in his pocket. Frank doesn't wait for the morning report.",
+        pitch2:
+          "The Crows of San Corvo is a 2D run-and-gun noir set over that one night, from the docks up to the villa of the family that runs the city.",
+        featureAlt:
+          "Frank Moretti, in a wet trench coat, holds a police radio in one hand and a revolver in the other.",
+        demoSoon: "Demo coming soon",
+        demoNote: "It covers the first act, The Docks.",
+        demoButton: "Play the demo",
+        storeButton: "See the store page",
+        trailerTitle: "Trailer",
+        trailerButton: "Watch the trailer",
+        screenshotsTitle: "Screenshots",
+        facts: {
+          genre: { label: "Genre", value: "2D action, noir" },
+          platform: { label: "Platform", value: "Windows" },
+          controls: {
+            label: "Controls",
+            value: "Gamepad, or keyboard and mouse",
+          },
+          languages: { label: "Languages", value: "English and Portuguese" },
+          status: { label: "Status", value: "In development" },
+        },
+        askTitle: ["Eddie asked the questions.", "Frank did the shooting."],
+        askText:
+          "Now there is only Frank. Some of the men he meets tonight know something, and dead men don't talk. Keep one alive long enough and he may tell you where to go next.",
+        artNote: "Cutscene art from the game.",
+        panels: {
+          mercer: {
+            caption: "Mercer Street. The Velvet Room is open.",
+            alt: "Frank Moretti walks towards the red neon of the Velvet Room in the rain, two crows watching from a street lamp.",
+          },
+          sal: {
+            caption: "Big Sal runs the docks.",
+            alt: "Big Sal, a huge man in braces, cracks his knuckles in a boxing ring.",
+          },
+          velvet: {
+            caption: "At the Velvet Room, the band keeps playing.",
+            alt: "Frank pulls back a curtain and looks into a smoky nightclub where a singer in red performs.",
+          },
+          nico: {
+            caption: "Nico wants his father's respect.",
+            alt: "Nico Castellano in a white dinner jacket leans on a piano and points a revolver.",
+          },
+          precinct: {
+            caption: "Even the police station isn't safe.",
+            alt: "Frank stands in the rain in front of the police precinct, gun in hand.",
+          },
+        },
+        cast: {
+          title: "Who's who",
+          frank: {
+            name: "Frank Moretti",
+            text:
+              "Detective at Precinct 9. He was always the one who shot. Tonight he has to learn to ask.",
+          },
+          lena: {
+            name: "Lena Vale",
+            text:
+              "She sings at the Velvet Room. Nobody talks to her while she's singing, not even Frank.",
+          },
+          mickey: {
+            name: "Mickey",
+            text:
+              "Barman at the Velvet Room. He works with cotton in his ears, and he has his reasons.",
+          },
+          gus: {
+            name: "Old Gus",
+            text: "Night watchman at the docks. Him, his lantern and the rain.",
+          },
+        },
+        bosses: {
+          title: "The ones who won't talk nicely",
+          text:
+            "Seven acts, seven bosses. None of them goes down the way the last one did.",
+          sal: {
+            name: "Big Sal",
+            place: "The Docks",
+            text:
+              "A former boxing champion. He keeps coming, and he only opens up when a heavy punch misses.",
+          },
+          nico: {
+            name: "Nico Castellano",
+            place: "The Velvet Room",
+            text:
+              "The Don's son. He sends his men out first and shoots when you're busy with them.",
+          },
+          brody: {
+            name: "Sergeant Brody",
+            place: "The Precinct",
+            text:
+              "He hears an order in the station's loudspeakers. Silence the right one and he comes back to himself for a few seconds.",
+          },
+          conductor: {
+            name: "The Conductor",
+            place: "The Night Line",
+            text:
+              "He fights on the roof of a moving train. Five shells, then he reloads. Count them.",
+          },
+          nurse: {
+            name: "The Head Nurse",
+            place: "Mercy Sanatorium",
+            text:
+              "With the lights out she can't see you. She can hear every step.",
+          },
+          organist: {
+            name: "The Organist",
+            place: "St. Corvus",
+            text:
+              "He attacks in time with the hymn. The silence between verses is all you get.",
+          },
+          don: {
+            name: "Don Vittorio",
+            place: "The Hill",
+            text: "Head of the family. That cane isn't for walking.",
+          },
+        },
+        play: {
+          title: "How it plays",
+          guns: {
+            title: "Three guns, and never enough shells",
+            text:
+              "Frank's revolver never runs dry. The shotgun and the tommy gun have to be found, and so does the ammunition.",
+            colt: "Colt .38 revolver",
+            shotgun: "Shotgun",
+            tommy: "Tommy gun",
+          },
+          casebook: {
+            title: "A casebook that fills up",
+            text:
+              "Photos, letters, newspapers and names written in chalk. Everything Frank finds goes into the casebook, and that's where the answers are.",
+            alt:
+              "Frank's open casebook, with a list of clues and a photo of guns hidden in a sardine crate.",
+            heraldAlt:
+              "Front page of the San Corvo Herald: Pier Nine Shooting. Weather: rain.",
+          },
+          locks: {
+            title: "Locks that make you read",
+            text:
+              "Padlocks, safes, levers and torn letters. The code is always somewhere in the act, in something you have already picked up or walked past.",
+            alt:
+              "Brass padlock with three number wheels, labelled Pier 9 Gate.",
+          },
+          close: {
+            title: "When it gets too close",
+            text:
+              "In the worst moments the game turns into an action scene and gives you one button and very little time.",
+          },
+          level: {
+            title: "Three difficulties",
+            text:
+              "Rookie, Detective and Hard-Boiled. You can change your mind halfway through the night.",
+          },
+        },
+        places: {
+          title: "Around the city",
+          note: "Scenery art from the game.",
+          belfry: "The belfry of St. Corvus",
+          cells: "The cells at Precinct 9",
+          train: "The Night Line, engine number 4",
+          belfryAlt:
+            "Inside a stone tower: two bronze bells, organ pipes, candles and crows on the windowsills.",
+          cellsAlt:
+            "Three rusty cells with chained doors. A prisoner reaches through the bars.",
+          trainAlt:
+            "Black steam locomotive with a red cab and a crow-masked driver at the window.",
+        },
+        music: {
+          title: "Listen to the city",
+          text:
+            "Three tracks from the game, put together from recordings of real instruments. Each place sounds different from the last.",
+          bandNote: "The Night Owls, house band at the Velvet Room.",
+          bandAlt:
+            "Saxophone, trumpet, double bass and drums. The bass drum says The Night Owls.",
+          play: "Play",
+          pause: "Pause",
+          docks: {
+            name: "The Docks",
+            text: "Harmonica, double bass and a foghorn.",
+          },
+          nightline: {
+            name: "The Night Line, shootout",
+            text: "Train metal in seven-eight time.",
+          },
+          sanatorium: {
+            name: "Mercy Sanatorium",
+            text: "A piano lullaby that keeps losing notes.",
+          },
+        },
+        media: {
+          title: "Images from the game",
+          inGame: "gameplay",
+          open: "Open image",
+          previous: "Previous image",
+          next: "Next image",
+          close: "Close",
+        },
+        lineupHint: "Pick one to see how they fight.",
+        gallery: "See images",
+        nightTitle: "One night, seven acts",
+        acts: {
+          docks: { name: "The Docks", text: "Rain, crates and the men who dumped the body. Cranes overhead, a boxing ring at the end." },
+          velvet: { name: "The Velvet Room", text: "The family's nightclub. Lena sings, Nico listens, and the dance floor is full." },
+          precinct: { name: "The Precinct", text: "Frank's own station, with the wrong people inside. Past the archive and down to the cells." },
+          nightline: { name: "The Night Line", text: "An elevated train that doesn't stop. You fight inside the cars and on top of them." },
+          sanatorium: { name: "Mercy Sanatorium", text: "The lights are off and the patients are humming. All you have is the torch strapped to your gun." },
+          stcorvus: { name: "St. Corvus", text: "A church with an organ that won't be quiet. Down to the catacombs, then up to the bells." },
+          hill: { name: "The Hill", text: "The Don's villa, just before dawn. Gardens, kitchen, ballroom, terrace." },
+        },
+      },
+      colorRain: {
+        tags: ["Arcade", "2022"],
+        summary:
+          "An arcade game for all ages. You are a white square, and the rain wants to give you a colour.",
+        status: "Released in 2022.",
+        statusDownload: "Released in 2022. Download it on itch.io.",
+        headline: "Don't let the rain touch you",
+        text:
+          "The rain falls in every colour. Dodge it for as long as you can, then dare your friends and family to beat your score.",
+        downloadButton: "Download on itch.io",
+        viewButton: "See it on itch.io",
+        note: "Made in 2022, before the studio had a name.",
+        cryAlt: "The white square from the game crying under coloured rain.",
+        tryIt:
+          "Try it here: move the mouse, or slide your finger. Don't get touched.",
+        dry: "Dry for",
+        best: "Best",
+        seconds: "s",
+        how: {
+          title: "How to play",
+          start: {
+            title: "Start",
+            text: "Press space or click the screen.",
+          },
+          dodge: {
+            title: "Dodge",
+            text:
+              "Stay out of the way of every drop. The longer you last, the higher the score.",
+          },
+          beat: {
+            title: "Beat it",
+            text:
+              "Your high score waits for you on the start screen. So does whoever plays after you.",
+          },
+        },
+        bestAlt:
+          "The white square wearing a crown under coloured rain. It says: Show to them who is the best!",
+        shotsLabel: "Screenshots",
+        shots: {
+          main: "The start screen",
+          gameplay: "The square and the first drops",
+          gameover: "The score at the end",
+        },
+      },
+    },
+    rules: {
+      title: "House rules",
+      reason: {
+        title: "Everything is there for a reason",
+        text:
+          "A door, a lamp or a crate has to belong to the place. If it's only there to fill space, it goes.",
+      },
+      motion: {
+        title: "What moves in life moves in the game",
+        text: "Rain, smoke, fire and cloth are never a still drawing.",
+      },
+      bosses: {
+        title: "Every fight has its own idea",
+        text:
+          "If two bosses can be beaten the same way, one of them isn't finished.",
+      },
+      pace: {
+        title: "No dead time",
+        text:
+          "Whoever sat down to play wants to play. Anything that only makes them wait gets cut.",
+      },
+    },
+    kit: {
+      title: "Press kit",
+      text:
+        "Logos, art from both games and a fact sheet in English and Portuguese.",
+      button: "Download the press kit",
+      size: "ZIP, {size}",
+    },
+    pressTitle: "Press and contact",
+    pressText:
+      "For press, videos or anything else about the studio, send an email.",
+    joinText: "Want to test the demo or work with us? Write to us.",
+    otherGame: "Another game from the studio",
+    contact: "Contact",
+    byline: "© 2026 Ivandro Neto.",
+    portfolioLink: "Software engineering portfolio",
   },
 
   // ---------- FOOTER ----------

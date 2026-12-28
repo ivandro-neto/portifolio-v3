@@ -1,0 +1,607 @@
+/* The Crows of San Corvo. Colours, margins and shared pieces come from
+   studio.module.css. */
+.heading {
+  font-family: var(--font-title), serif;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1.04;
+}
+
+.game h3 {
+  font-family: var(--font-title), serif;
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.frank img {
+  object-position: 52% 0;
+}
+
+.heroText {
+  max-width: calc(52rem + var(--edge));
+  margin-bottom: clamp(2.5rem, 8vh, 6rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.game .soon {
+  display: grid;
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--red);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.soon strong {
+  font-size: 1.1875rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: 1.75rem var(--edge);
+  border-block: 1px solid var(--line);
+  background: var(--raised);
+}
+
+.facts dt {
+  color: var(--quiet);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  font-weight: 600;
+}
+
+/* Never taller than the window, so the whole picture fits on screen. */
+.game iframe.trailer {
+  display: block;
+  width: min(100%, (100svh - var(--bar) - 3rem) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  margin-top: 2rem;
+  scroll-margin-top: calc(var(--bar) + 1.5rem);
+  border: 0;
+  background: #000;
+}
+
+/* ---------- Story ---------- */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+
+.story p:first-child {
+  font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+}
+
+.story p:last-child {
+  color: var(--quiet);
+}
+
+/* Art from edge to edge with a few words at the foot. */
+.scene {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(100svh, 56vw);
+  padding: 8rem var(--edge) clamp(2.5rem, 5vw, 5rem);
+}
+
+.scene > img {
+  object-fit: cover;
+}
+
+.scene::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(to top, var(--ground), rgb(12 12 15 / 0.55) 38%, transparent 68%),
+    linear-gradient(to bottom, var(--ground), transparent 22%);
+}
+
+.scene > div {
+  position: relative;
+  z-index: 2;
+}
+
+.scene h2 span {
+  display: block;
+}
+
+.scene p {
+  max-width: 40rem;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+}
+
+.end .actions {
+  margin-top: 2rem;
+}
+
+/* ---------- People ---------- */
+.cast {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.cast div {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  padding-top: 1.5rem;
+  background: #2b2b33;
+}
+
+.cast img {
+  width: auto;
+  max-width: 92%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.cast h3 {
+  margin-top: 1.25rem;
+}
+
+.cast p {
+  margin-top: 0.5rem;
+  color: var(--quiet);
+}
+
+/* ---------- Bosses ---------- */
+.bosses {
+  background: var(--raised);
+}
+
+.bossesHead,
+.file {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 6vw, 6rem);
+  max-width: 100rem;
+  margin: 0 auto;
+  padding: var(--gap) var(--side) 2.5rem;
+}
+
+.bossesHead {
+  align-items: end;
+}
+
+.bossesHead p {
+  max-width: 34rem;
+  color: var(--quiet);
+}
+
+.wall {
+  --frank: clamp(9.5rem, 17.5vw, 19rem);
+  overflow-x: auto;
+  background:
+    repeating-linear-gradient(
+      to top,
+      transparent 0 calc(var(--frank) * 0.2 - 2px),
+      rgb(236 229 214 / 0.12) calc(var(--frank) * 0.2 - 2px) calc(var(--frank) * 0.2)
+    ),
+    #4a2c2c;
+}
+
+.suspects {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(max-content, 1fr));
+  align-items: end;
+  min-width: min-content;
+}
+
+.suspects button {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  height: calc(var(--frank) * 1.72 + 3.5rem);
+  padding: 0 0.75rem;
+}
+
+.suspects img {
+  width: auto;
+  max-width: none;
+  filter: brightness(0.42) saturate(0.7);
+  transition: filter 200ms;
+}
+
+.suspects button:hover img {
+  filter: brightness(0.75);
+}
+
+.suspects button[aria-pressed="true"] img {
+  filter: none;
+}
+
+.suspects span {
+  display: grid;
+  place-items: center;
+  justify-self: stretch;
+  height: 3.5rem;
+  margin: 0 -0.75rem;
+  padding: 0 1rem;
+  border-top: 3px solid var(--ground);
+  background: #1c1416;
+  color: #c9beb4;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.suspects button[aria-pressed="true"] span {
+  background: var(--bone);
+  color: var(--ground);
+}
+
+.game .suspects button:focus-visible {
+  outline-offset: -4px;
+}
+
+.file {
+  min-height: 15rem;
+  padding-top: 2.5rem;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  align-content: start;
+}
+
+.game .file h3 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+}
+
+.file > p {
+  max-width: 34rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.place {
+  margin-top: 0.35rem;
+  color: var(--quiet);
+}
+
+/* ---------- How it plays ---------- */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.feature:nth-of-type(even) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.feature:nth-of-type(even) > :first-child {
+  order: 2;
+}
+
+.feature > img {
+  width: 100%;
+  height: auto;
+}
+
+.feature p,
+.more p {
+  max-width: 32rem;
+  margin-top: 0.9rem;
+  color: var(--quiet);
+}
+
+.lock,
+.guns {
+  aspect-ratio: 16 / 9;
+  background: #4b5a5c;
+}
+
+.lock {
+  overflow: hidden;
+}
+
+/* The screws and frame of the original plate stay outside the crop. */
+.lock img {
+  width: auto;
+  height: 116%;
+  margin: -4.5% auto 0;
+  clip-path: inset(6% 9%);
+}
+
+.guns {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  padding: 5% 8%;
+  background: #2b2b33;
+}
+
+.guns img {
+  width: auto;
+  height: min(100%, 91px);
+}
+
+.more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(3rem, 6vw, 6rem);
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Art ---------- */
+.art h2 {
+  padding: 0 var(--edge) 2.5rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 4px;
+}
+
+.gallery li:first-child {
+  grid-area: span 2 / span 2;
+}
+
+.gallery li:last-child {
+  grid-column: span 2;
+}
+
+.gallery button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.gallery li:last-child button {
+  aspect-ratio: auto;
+}
+
+.gallery img {
+  object-fit: cover;
+  transition: opacity 150ms;
+}
+
+/* The cells: keep the prisoner reaching out in the frame. */
+.gallery li:nth-last-child(2) img {
+  object-position: 0 50%;
+}
+
+.gallery button:hover img {
+  opacity: 0.75;
+}
+
+.game .gallery button:focus-visible {
+  outline-offset: -4px;
+}
+
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  color: var(--bone);
+  background: #000;
+}
+
+.viewer figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.viewer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem var(--side);
+}
+
+.viewerButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.viewer button {
+  display: grid;
+  place-items: center;
+  min-width: 3rem;
+  height: 3rem;
+  font-weight: 600;
+}
+
+.viewer button:hover {
+  color: #fff;
+}
+
+.viewer svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* ---------- Acts ---------- */
+.acts {
+  margin-top: 2.5rem;
+}
+
+.acts li {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.35rem 2rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.acts time {
+  font-family: var(--font-clock), monospace;
+  font-size: 1.25rem;
+}
+
+.acts p {
+  color: var(--quiet);
+}
+
+/* ---------- Music ---------- */
+.music {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 3rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding: clamp(4rem, 7vw, 6.5rem) var(--edge);
+  background: #2b2b33;
+}
+
+.music > img {
+  width: 100%;
+  height: auto;
+}
+
+.music > div > p {
+  max-width: 34rem;
+  margin-top: 1rem;
+}
+
+.tracks {
+  margin-top: 2rem;
+}
+
+.tracks li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1.1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.tracks button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--ground);
+  background: var(--bone);
+}
+
+.tracks button:hover {
+  background: #fff;
+}
+
+.tracks svg {
+  width: 1.35rem;
+  fill: currentColor;
+}
+
+.game .tracks h3 {
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.tracks p {
+  font-size: 0.9375rem;
+  color: #c6c1b6;
+}
+
+.length {
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--bone);
+  transform-origin: left;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+
+  .story,
+  .bossesHead,
+  .file,
+  .feature,
+  .feature:nth-of-type(even),
+  .more,
+  .music {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature:nth-of-type(even) > :first-child {
+    order: 0;
+  }
+
+  .scene {
+    min-height: 88svh;
+  }
+
+  .cast {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cast p {
+    font-size: 1rem;
+  }
+
+  .guns img {
+    height: auto;
+    max-height: 85%;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .acts li {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  .acts p {
+    grid-column: 2;
+  }
+
+  .viewer figcaption {
+    flex-wrap: wrap;
+  }
+}
