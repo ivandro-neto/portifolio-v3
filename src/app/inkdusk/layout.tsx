@@ -3,7 +3,7 @@ import {
   Abril_Fatface,
   Courier_Prime,
   Libre_Franklin,
-  Quicksand,
+  Barlow_Condensed,
 } from "next/font/google";
 import StudioShell from "./StudioShell";
 
@@ -19,7 +19,11 @@ const clock = Courier_Prime({
   weight: "700",
   variable: "--font-clock",
 });
-const colorRain = Quicksand({ subsets: ["latin"], variable: "--font-round" });
+const colorRain = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "900"],
+  variable: "--font-rain",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ivandroneto.online"),

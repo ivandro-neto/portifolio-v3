@@ -3,7 +3,7 @@ import ColorRainPage from "./ColorRainPage";
 
 const title = "Color Rain | InkDusk";
 const description =
-  "An arcade game for all ages. Dodge the coloured rain for as long as you can.";
+  "Dodge the rain. Every drop is a note. An arcade game with sixteen songs, playable in the browser.";
 
 export const metadata: Metadata = {
   title,
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     description,
     url: "/inkdusk/color-rain",
     siteName: "InkDusk",
-    images: [{ url: "/inkdusk/color-rain-share.jpg", width: 1200, height: 630 }],
+    images: [{ url: "/inkdusk/color-rain-2-share.jpg", width: 1200, height: 630 }],
   },
 };
 

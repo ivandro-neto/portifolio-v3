@@ -192,19 +192,12 @@
 }
 
 .colorRain {
-  font-family: var(--font-round), sans-serif;
-  font-size: clamp(4rem, 9vw, 9.5rem);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-
-.colorRain > span {
-  display: inline-block;
-}
-
-.colorRain > span:last-child {
-  color: #ff0000;
+  color: #f6f3ec;
+  font-family: var(--font-rain), sans-serif;
+  font-size: clamp(6.5rem, 13vw, 13rem);
+  font-weight: 900;
+  line-height: 0.8;
+  text-transform: uppercase;
 }
 
 /* ---------- Featured game ---------- */
@@ -295,18 +288,31 @@
   75%, 79.5% { opacity: 1; }
 }
 
+/* The bottom edge is the ground the drops land on. */
 .downpour {
   position: absolute;
-  inset: 0;
-  background: #000;
+  inset: 0 0 34% 22%;
+  overflow: hidden;
+}
+
+.downpour::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: repeating-linear-gradient(to right, #6f717a 0 16px, transparent 16px 20px);
 }
 
 .downpour > span {
   position: absolute;
   top: 0;
-  width: clamp(12px, 1.7vw, 30px);
-  border-radius: 3px;
+  width: clamp(9px, 0.95vw, 16px);
   animation: fall 5s linear infinite;
+}
+
+.downpour > .far {
+  width: 4px;
+  opacity: 0.35;
 }
 
 @keyframes fall {
@@ -314,29 +320,21 @@
   to { transform: translateY(100svh); }
 }
 
-.page .downpour img {
-  object-position: 50% 100%;
+.square {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 46%;
+  width: clamp(2.25rem, 3.4vw, 3.5rem);
+  aspect-ratio: 1;
+  background: #f6f3ec;
+  animation: dodge 7s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 }
 
-.sob {
-  transform-origin: 54% 100%;
-  animation: sob 0.9s ease-in-out infinite alternate;
-}
-
-@keyframes sob {
-  from { transform: scaleY(1); }
-  to { transform: scaleY(0.955); }
-}
-
-.tears {
-  animation: tears 0.9s ease-out infinite;
-}
-
-@keyframes tears {
-  from { transform: translateY(9%); opacity: 0; }
-  35% { opacity: 1; }
-  70% { opacity: 1; }
-  to { transform: translateY(-3%); opacity: 0; }
+@keyframes dodge {
+  0%, 14%, 100% { left: 46%; }
+  22%, 40% { left: 62%; }
+  48%, 66% { left: 54%; }
+  74%, 90% { left: 70%; }
 }
 
 .heroArt::after {
@@ -787,9 +785,10 @@
     font-size: 1.0625rem;
   }
 
-  /* The square stays above the text. */
-  .page .downpour img {
-    height: 56% !important;
+  /* The ground stays above the text. */
+  .downpour {
+    bottom: 64%;
+    left: 0;
   }
 
   .picker button {
@@ -831,7 +830,7 @@
   .push,
   .fill,
   .downpour > span,
-  .downpour img,
+  .square,
   .neonOff,
   .heroText .gameTitle > span,
   .heroText p,

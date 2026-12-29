@@ -384,18 +384,16 @@ export const en = {
         },
       },
       colorRain: {
-        tags: ["Arcade", "2022"],
+        tags: ["Arcade", "browser, Windows and Linux"],
         summary:
-          "An arcade game for all ages. You are a white square, and the rain wants to give you a colour.",
-        status: "Released in 2022.",
-        statusDownload: "Released in 2022. Download it on itch.io.",
-        headline: "Don't let the rain touch you",
+          "Dodge the rain. Every drop is a note of the song you are hearing.",
+        status: "Version 2.0 is out. Play it in the browser.",
+        playButton: "Play in the browser",
+        trailerButton: "Watch the trailer",
+        trailerTitle: "Trailer",
+        headline: "Every drop is a note",
         text:
-          "The rain falls in every colour. Dodge it for as long as you can, then dare your friends and family to beat your score.",
-        downloadButton: "Download on itch.io",
-        viewButton: "See it on itch.io",
-        note: "Made in 2022, before the studio had a name.",
-        cryAlt: "The white square from the game crying under coloured rain.",
+          "You are a white square. Each drop touches the ground on the note you hear, and when the song speeds up, the rain speeds up with it.",
         tryIt:
           "Try it here: move the mouse, or slide your finger. Don't get touched.",
         dry: "Dry for",
@@ -403,29 +401,33 @@ export const en = {
         seconds: "s",
         how: {
           title: "How to play",
-          start: {
-            title: "Start",
-            text: "Press space or click the screen.",
+          move: {
+            title: "Move",
+            text: "Arrow keys or WASD. On a phone, drag your finger.",
           },
-          dodge: {
-            title: "Dodge",
+          listen: {
+            title: "Listen",
             text:
-              "Stay out of the way of every drop. The longer you last, the higher the score.",
+              "The rain follows the song, so your ears can tell you when the next drop lands.",
           },
-          beat: {
-            title: "Beat it",
+          choose: {
+            title: "Choose a song",
             text:
-              "Your high score waits for you on the start screen. So does whoever plays after you.",
+              "Sixteen songs in four colours: blue, red, white and yellow. The game keeps your best score for each one.",
           },
         },
-        bestAlt:
-          "The white square wearing a crown under coloured rain. It says: Show to them who is the best!",
-        shotsLabel: "Screenshots",
         shots: {
-          main: "The start screen",
-          gameplay: "The square and the first drops",
-          gameover: "The score at the end",
+          menu: "The start screen",
+          game: "Red Umbrella at 98 BPM",
+          songs: "The songs, by colour",
+          result: "The score at the end",
         },
+        coverAlt:
+          "The name Color Rain in thick white letters, with coloured drops falling over it and a white square on the ground.",
+        platforms: "The Windows and Linux downloads are on the same page.",
+        history: "First made in 2022, rebuilt in 2026.",
+        credits:
+          "Music direction: Ivandro Neto. The music was made with AI. Electric pianos recorded by Greg Sullivan, edited and mixed for the game,",
       },
     },
     rules: {
