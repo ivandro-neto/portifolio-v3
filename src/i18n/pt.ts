@@ -382,18 +382,16 @@ export const pt: Translations = {
         },
       },
       colorRain: {
-        tags: ["Arcade", "2022"],
+        tags: ["Arcade", "browser, Windows e Linux"],
         summary:
-          "Um jogo arcade para todas as idades. És um quadrado branco e a chuva quer dar-te cor.",
-        status: "Lançado em 2022.",
-        statusDownload: "Lançado em 2022. Descarrega no itch.io.",
-        headline: "Não deixes a chuva tocar-te",
+          "Desvia-te da chuva. Cada gota é uma nota da música que estás a ouvir.",
+        status: "A versão 2.0 já saiu. Joga no browser.",
+        playButton: "Jogar no browser",
+        trailerButton: "Ver o trailer",
+        trailerTitle: "Trailer",
+        headline: "Cada gota é uma nota",
         text:
-          "Cai chuva de todas as cores. Desvia-te o máximo de tempo que conseguires e desafia os amigos e a família a passar o teu recorde.",
-        downloadButton: "Descarregar no itch.io",
-        viewButton: "Ver no itch.io",
-        note: "Feito em 2022, antes de o estúdio ter nome.",
-        cryAlt: "O quadrado branco do jogo a chorar debaixo de chuva colorida.",
+          "És um quadrado branco. Cada gota toca no chão na nota que estás a ouvir e, quando a música acelera, a chuva acelera com ela.",
         tryIt:
           "Experimenta aqui: mexe o rato ou desliza o dedo. Não te deixes tocar.",
         dry: "Sem cor há",
@@ -401,29 +399,33 @@ export const pt: Translations = {
         seconds: "s",
         how: {
           title: "Como se joga",
-          start: {
-            title: "Começa",
-            text: "Carrega no espaço ou clica no ecrã.",
+          move: {
+            title: "Mexe-te",
+            text: "Setas ou WASD. No telemóvel, arrasta o dedo.",
           },
-          dodge: {
-            title: "Desvia-te",
+          listen: {
+            title: "Ouve",
             text:
-              "Foge de todas as gotas. Quanto mais tempo aguentares, maior é a pontuação.",
+              "A chuva segue a música, por isso o ouvido diz-te quando cai a próxima gota.",
           },
-          beat: {
-            title: "Bate o recorde",
+          choose: {
+            title: "Escolhe a música",
             text:
-              "O teu recorde fica à espera no ecrã inicial. E quem jogar a seguir também.",
+              "Dezasseis músicas em quatro cores: azul, vermelho, branco e amarelo. O jogo guarda o teu recorde em cada uma.",
           },
         },
-        bestAlt:
-          "O quadrado branco com uma coroa, debaixo de chuva colorida. Diz: Show to them who is the best!",
-        shotsLabel: "Imagens do jogo",
         shots: {
-          main: "O ecrã inicial",
-          gameplay: "O quadrado e as primeiras gotas",
-          gameover: "A pontuação no fim",
+          menu: "O ecrã inicial",
+          game: "Red Umbrella a 98 BPM",
+          songs: "As músicas, por cor",
+          result: "A pontuação no fim",
         },
+        coverAlt:
+          "O nome Color Rain em letras brancas grossas, com gotas coloridas a cair por cima e um quadrado branco no chão.",
+        platforms: "Os downloads para Windows e Linux estão na mesma página.",
+        history: "Feito em 2022, refeito em 2026.",
+        credits:
+          "Direção musical: Ivandro Neto. Música criada com IA. Pianos elétricos gravados por Greg Sullivan, editados e misturados para o jogo,",
       },
     },
     rules: {

@@ -13,20 +13,18 @@ const Layer = ({ src, className }: { src: string; className?: string }) => (
 
 // Left edge (%), length (%), seconds to fall, head start (s) and colour.
 const BARS = [
-  [4, 24, 5.2, 1.1, "#8800ff"],
-  [11, 17, 4.1, 3.4, "#00ffee"],
-  [18, 26, 5.8, 4.9, "#ff00ff"],
-  [25, 19, 4.6, 0.6, "#ffff00"],
-  [31, 22, 5.1, 2.7, "#0000ff"],
-  [38, 16, 3.9, 1.9, "#00ff00"],
-  [45, 25, 5.6, 5.1, "#ff0000"],
-  [52, 18, 4.4, 3.1, "#00ffee"],
-  [59, 23, 5.3, 0.2, "#8800ff"],
-  [66, 20, 4.2, 2.2, "#00ff00"],
-  [73, 27, 5.9, 3.8, "#ff00ff"],
-  [80, 18, 4.5, 1.5, "#0000ff"],
-  [87, 24, 5.0, 4.3, "#ffff00"],
-  [94, 21, 4.7, 2.9, "#ff0000"],
+  [4, 20, 3.9, 3.6, "#50a3c9"],
+  [12, 24, 3.6, 0.3, "#f4b942"],
+  [20, 23, 4.3, 1.4, "#7cc47f"],
+  [28, 29, 3.5, 2.6, "#f4684b"],
+  [36, 22, 3.8, 0.9, "#50a3c9"],
+  [44, 18, 3.8, 4.7, "#f4b942"],
+  [52, 17, 4.7, 4.0, "#f4684b"],
+  [60, 29, 3.8, 0.8, "#7cc47f"],
+  [68, 21, 4.4, 3.7, "#f4b942"],
+  [76, 30, 4.8, 1.9, "#50a3c9"],
+  [84, 30, 4.4, 3.4, "#f4684b"],
+  [92, 25, 3.8, 1.2, "#7cc47f"],
 ] as const;
 
 /** What moves in each game's slide. A game without a scene shows its still
@@ -44,23 +42,26 @@ const SCENES: Partial<
       {live && <Rain className={styles.rain} />}
     </>
   ),
-  // The bars fall behind the square while it sobs.
+  // Coloured drops, a dashed ground and the square stepping between them. The
+  // thin drops far away are the same list, smaller and dimmer.
   colorRain: () => (
     <div className={styles.downpour}>
-      {BARS.map(([left, length, seconds, start, color]) => (
-        <span
-          key={left}
-          style={{
-            left: `${left}%`,
-            height: `${length}%`,
-            background: color,
-            animationDuration: `${seconds}s`,
-            animationDelay: `-${start}s`,
-          }}
-        />
-      ))}
-      <Layer src="/inkdusk/color-rain-tears.webp" className={styles.tears} />
-      <Layer src="/inkdusk/color-rain-face.webp" className={styles.sob} />
+      {[true, false].map((far) =>
+        BARS.map(([left, length, seconds, start, color]) => (
+          <span
+            key={`${far}-${left}`}
+            className={far ? styles.far : undefined}
+            style={{
+              left: `${far ? (left * 1.7 + 3) % 100 : left}%`,
+              height: `${far ? length / 2 : length}%`,
+              background: color,
+              animationDuration: `${far ? seconds * 1.8 : seconds}s`,
+              animationDelay: `-${start}s`,
+            }}
+          />
+        )),
+      )}
+      <i className={styles.square} />
     </div>
   ),
 };

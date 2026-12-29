@@ -3,15 +3,9 @@
 import { useEffect, useRef } from "react";
 import styles from "./color-rain.module.css";
 
-const COLORS = [
-  "#ff0000",
-  "#ffff00",
-  "#00ff00",
-  "#00ffee",
-  "#0000ff",
-  "#8800ff",
-  "#ff00ff",
-];
+const COLORS = ["#f4684b", "#f4b942", "#7cc47f", "#50a3c9"];
+const WHITE = "#f6f3ec";
+const GROUND = "#6f717a";
 
 interface Labels {
   tryIt: string;
@@ -77,8 +71,15 @@ const ColorBars = ({
       const size = 34;
       // On phones the score and the hint take two rows at the bottom.
       const floor = width < 700 ? 150 : 78;
-      const top = height - size - floor - Math.abs(Math.sin(time * 5)) * 4;
-      ctx.fillStyle = "#fff";
+      const ground = height - floor;
+      // The drops end at the dashed ground.
+      ctx.clearRect(0, ground, width, floor);
+      ctx.fillStyle = GROUND;
+      for (let dash = 0; dash < width; dash += 20) {
+        ctx.fillRect(dash, ground, 16, 4);
+      }
+      const top = ground - size - 14 - Math.abs(Math.sin(time * 5)) * 4;
+      ctx.fillStyle = WHITE;
       ctx.fillRect(x - size / 2, top, size, size);
       if (hit > 0) {
         ctx.globalAlpha = hit;

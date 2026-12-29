@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { colorRain, games, pressEmail, pressKit, socials } from "@/data/studio";
+import { games, pressEmail, pressKit, socials } from "@/data/studio";
 import Featured from "./Featured";
 import Rain from "./Rain";
 import styles from "./studio.module.css";
@@ -42,9 +42,7 @@ const StudioPage = () => {
                 </span>
                 <strong>{game.name}</strong>
                 <span className={styles.tileStatus}>
-                  {game.id === "colorRain" && colorRain.downloadReady
-                    ? s.games.colorRain.statusDownload
-                    : s.games[game.id].status}
+                  {s.games[game.id].status}
                 </span>
               </Link>
             </li>

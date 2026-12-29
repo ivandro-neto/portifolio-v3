@@ -1,19 +1,18 @@
-/* Color Rain: the game's own black screen, pure colours and round letters. */
+/* Color Rain: the game's own near-black, white letters and four rain colours. */
 .night {
-  color: #fff;
-  background: #000;
+  color: #f6f3ec;
+  background: #0c0d11;
 }
 
 .night h2,
 .night h3 {
-  font-family: var(--font-round), sans-serif;
-  font-weight: 700;
+  font-family: var(--font-rain), sans-serif;
+  font-weight: 900;
 }
 
 .night h2 {
-  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.75rem, 5.4vw, 5rem);
+  line-height: 1;
 }
 
 .hero {
@@ -44,14 +43,15 @@
   display: flex;
   gap: 1.75rem;
   padding: 0.25rem 0.6rem;
-  background: #000;
-  font-family: var(--font-round), sans-serif;
-  font-weight: 700;
+  background: #0c0d11;
+  font-family: var(--font-rain), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
   pointer-events: none;
 }
 
 .score span {
-  color: #ffff00;
+  color: #f4b942;
   font-variant-numeric: tabular-nums;
 }
 
@@ -59,9 +59,9 @@
   position: absolute;
   left: var(--edge);
   bottom: 1.5rem;
-  max-width: 28rem;
+  max-width: 40rem;
   padding: 0.25rem 0.6rem;
-  background: #000;
+  background: #0c0d11;
   color: #d6d6d6;
   pointer-events: none;
 }
@@ -73,46 +73,58 @@
 }
 
 .lockup p {
+  width: fit-content;
   max-width: 28rem;
   margin: 1.5rem 0 2rem;
-  background: #000;
+  background: #0c0d11;
   font-size: 1.1875rem;
   line-height: 1.5;
 }
 
-.night .download {
+.night .play {
   display: inline-block;
   padding: 0.9rem 1.75rem;
-  color: #000;
-  background: #ffff00;
+  color: #0c0d11;
+  background: #f6f3ec;
   font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.actions a {
   pointer-events: auto;
 }
 
-.night .download:hover {
-  color: #000;
+/* No rain behind the words of the outlined button. */
+.actions a:not(.play, :hover) {
+  background: #0c0d11;
+}
+
+.night .play:hover {
+  color: #0c0d11;
   background: #fff;
 }
 
+.night iframe.trailer {
+  display: block;
+  width: min(100%, (100svh - var(--bar) - 3rem) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  margin-top: 2rem;
+  scroll-margin-top: calc(var(--bar) + 1.5rem);
+  border: 0;
+  background: #000;
+}
+
 .pitch {
-  position: relative;
-}
-
-.pitch img {
-  width: 100%;
-  max-height: 100svh;
-  object-fit: cover;
-  object-position: 50% 100%;
-}
-
-.pitch div {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem clamp(2rem, 6vw, 6rem);
   align-items: end;
-  max-width: 100rem;
-  margin: 0 auto;
-  padding: 4rem var(--side) 0;
+  padding: 0 var(--edge);
 }
 
 .pitch p {
@@ -129,19 +141,20 @@
 
 .steps li {
   padding-top: 1.25rem;
-  border-top: 10px solid #ff0000;
+  border-top: 10px solid #50a3c9;
 }
 
 .steps li:nth-child(2) {
-  border-color: #ffff00;
+  border-color: #f4684b;
 }
 
 .steps li:nth-child(3) {
-  border-color: #00ffee;
+  border-color: #f4b942;
 }
 
 .steps h3 {
-  font-size: 1.75rem;
+  font-size: 2.125rem;
+  line-height: 1.1;
 }
 
 .steps p {
@@ -152,7 +165,7 @@
 
 .shots {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.5rem;
   margin-top: var(--gap);
 }
@@ -160,7 +173,7 @@
 .shots img {
   width: 100%;
   height: auto;
-  border: 1px solid #4a4a4a;
+  border: 1px solid #2c2e36;
 }
 
 .shots figcaption {
@@ -188,8 +201,20 @@
   color: #d6d6d6;
 }
 
+.end small {
+  display: block;
+  max-width: 30rem;
+  margin-top: 2.5rem;
+  color: #a3a5ad;
+  font-size: 0.9375rem;
+}
+
+.end small a {
+  text-decoration: underline;
+}
+
 @media (max-width: 800px) {
-  .pitch div,
+  .pitch,
   .steps,
   .end {
     grid-template-columns: minmax(0, 1fr);
@@ -202,7 +227,7 @@
   }
 
   .shots {
-    grid-template-columns: repeat(3, 68vw);
+    grid-template-columns: repeat(4, 68vw);
     margin-inline: calc(var(--side) * -1);
     padding-inline: var(--side);
     overflow-x: auto;

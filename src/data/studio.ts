@@ -88,12 +88,11 @@ export const colorRain = {
   slug: "color-rain",
   name: "Color Rain",
   title: ["Colo", "Rain"],
-  hero: "/inkdusk/color-rain-cry.webp",
-  cover: "/inkdusk/color-rain-title.webp",
+  hero: "/inkdusk/color-rain-2-cover.webp",
+  cover: "/inkdusk/color-rain-2-cover.webp",
+  // Playable in the browser there, with the Windows and Linux downloads.
   itchUrl: "https://inkduskstudio.itch.io/color-rain",
-  // Set to true once the game file is back on itch.io: the button and the
-  // games list then say "download" again.
-  downloadReady: false as boolean,
+  trailerYoutubeId: "b0e86lNjenY",
 };
 
 // Newest first. The first one opens the studio page.
